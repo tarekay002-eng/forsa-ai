@@ -6,69 +6,333 @@
 <meta name="theme-color" content="#081426">
 <title>FORSA AI</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#081426;color:#f4f7fb;font-family:Arial,sans-serif}
-header{padding:18px;background:#10243c;display:flex;justify-content:space-between;align-items:center}.logo{font-size:24px;font-weight:bold;color:#40d8e7}
-main{max-width:850px;margin:auto;padding:16px}.hidden{display:none!important}.card{background:#10243c;border:1px solid #24445f;border-radius:15px;padding:16px;margin:12px 0}
-.muted{color:#a9bfd0;line-height:1.7;font-size:14px}button,input,select,textarea{font:inherit}button{border:0;border-radius:10px;padding:12px 16px;background:#173954;color:white;cursor:pointer;margin:4px 0}
-.primary{background:#20c6d5;color:#061522;font-weight:bold}input,select,textarea{width:100%;padding:13px;margin:7px 0 14px;border-radius:9px;border:1px solid #31516a;background:#091a2d;color:white}
-label{display:block;color:#cbdbe8;font-size:14px}nav{display:flex;gap:7px;overflow:auto;padding:10px;background:#0b1c30;position:sticky;top:0;z-index:5}nav button{white-space:nowrap;padding:10px 13px}nav button.active{background:#20c6d5;color:#061522}
-.page{display:none}.page.active{display:block}.hero{padding:24px 18px;background:linear-gradient(135deg,#12446a,#10243c);border-radius:18px}
-h2{color:#45d7e5}.job{border-bottom:1px solid #29455d;padding:14px 0}.job a{color:#45d7e5}.row{display:flex;gap:8px;flex-wrap:wrap}.row button{flex:1}
-footer{text-align:center;color:#8199ad;padding:25px;font-size:13px}a{color:#45d7e5}
+*{box-sizing:border-box}
+body{margin:0;background:#081426;color:#f4f7fb;font-family:Arial,sans-serif}
+header{padding:18px;background:#10243c;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:24px;font-weight:bold;color:#40d8e7}
+main{max-width:950px;margin:auto;padding:16px}
+.hidden{display:none!important}
+.card{background:#10243c;border:1px solid #24445f;border-radius:15px;padding:16px;margin:12px 0}
+.muted{color:#a9bfd0;line-height:1.7;font-size:14px}
+button,input,select,textarea{font:inherit}
+button{border:0;border-radius:10px;padding:12px 16px;background:#173954;color:white;cursor:pointer;margin:4px 0}
+.primary{background:#20c6d5;color:#061522;font-weight:bold}
+input,select,textarea{width:100%;padding:13px;margin:7px 0 14px;border-radius:9px;border:1px solid #31516a;background:#091a2d;color:white}
+label{display:block;color:#cbdbe8;font-size:14px}
+nav{display:flex;gap:7px;overflow:auto;padding:10px;background:#0b1c30;position:sticky;top:0;z-index:5}
+nav button{white-space:nowrap;padding:10px 13px}
+nav button.active{background:#20c6d5;color:#061522}
+.page{display:none}
+.page.active{display:block}
+.hero{padding:24px 18px;background:linear-gradient(135deg,#12446a,#10243c);border-radius:18px}
+h2{color:#45d7e5}
+.job{border-bottom:1px solid #29455d;padding:14px 0}
+.job a{color:#45d7e5}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row button{flex:1}
+table{width:100%;border-collapse:collapse;display:block;overflow:auto}
+td,th{padding:10px;border:1px solid #31516a;text-align:right}
+footer{text-align:center;color:#8199ad;padding:25px;font-size:13px}
+a{color:#45d7e5}
 </style>
 </head>
 <body>
-<header><div class="logo">FORSA AI ✦</div><button onclick="showPage('settings')">⚙️</button></header>
-<div id="authScreen"><main><div class="card">
-<h2>تسجيل الدخول / إنشاء حساب</h2><p class="muted">سجّل بإيميلك لتخزين ملفك وطلبات المساعدة.</p>
-<label>البريد الإلكتروني</label><input id="authEmail" type="email" autocomplete="email" placeholder="name@example.com">
-<label>كلمة المرور (8 أحرف على الأقل)</label><input id="authPassword" type="password" autocomplete="new-password" minlength="8">
-<div class="row"><button class="primary" onclick="signUp()">إنشاء حساب</button><button onclick="signIn()">تسجيل الدخول</button></div>
-<p id="authStatus" class="muted"></p><p class="muted">لا تشارك كلمة مرورك مع أي شخص. لن تظهر كلمة المرور في لوحة الإدارة.</p>
-</div></main></div>
-<div id="app" class="hidden">
-<nav><button class="active" onclick="showPage('home',this)">الرئيسية</button><button onclick="showPage('jobs',this)">الوظائف</button><button onclick="showPage('saved',this)">المفضلة</button><button onclick="showPage('travel',this)">السفر والتأشيرات</button><button onclick="showPage('profile',this)">ملفي الشخصي</button><button onclick="showPage('assistant',this)">المساعد</button><button id="adminNav" class="hidden" onclick="showPage('admin',this)">الإدارة</button><button onclick="signOut()">خروج</button></nav>
-<main>
-<section id="home" class="page active"><div class="hero"><h1>فرصتك للعمل حول العالم تبدأ من هنا 🌍</h1><p class="muted">ابحث عن وظائف تناسب خبرتك وطموحك.</p><input id="homeQuery" placeholder="ما الوظيفة التي تبحث عنها؟"><button class="primary" onclick="homeSearch()">ابحث الآن</button></div><h2>أحدث الوظائف</h2><div id="homeJobs" class="card muted">جاري التحميل...</div><button onclick="showPage('jobs')">عرض كل الوظائف</button></section>
-<section id="jobs" class="page"><h2>الوظائف</h2><label>المهنة أو كلمة البحث</label><input id="jobQuery" placeholder="مثلاً ميكانيكي"><label>الدولة</label><input id="jobCountry" placeholder="مثلاً ألمانيا"><button class="primary" onclick="searchJobs()">بحث</button><button onclick="loadJobs()">تحديث الوظائف</button><p id="jobStatus" class="muted"></p><div id="jobResults"></div></section>
-<section id="saved" class="page"><h2>الوظائف المفضلة</h2><div id="savedJobs"></div></section>
-<section id="travel" class="page"><h2>السفر والتأشيرات وطلب المساعدة</h2><div class="card"><p>يمكنك إرسال طلب للمساعدة في البحث عن تأشيرة عمل أو مسار إنساني أو معلومات حول ملف الحماية/UNHCR. الخدمة لا تضمن تأشيرة أو قبولاً، ولا تمثل UNHCR.</p>
-<label>نوع الخدمة المطلوبة</label><select id="serviceType"><option>مساعدة بتأشيرة عمل</option><option>بحث عن مسار تأشيرة إنسانية</option><option>استفسار أو مساعدة بملف UNHCR</option><option>بحث عن فرصة عمل مع تأشيرة</option><option>خدمة أخرى</option></select>
-<label>الجنسية</label><input id="nationality" placeholder="الجنسية"><label>بلد الإقامة الحالي</label><input id="residence" placeholder="بلد الإقامة"><label>الدولة المستهدفة</label><input id="destination" placeholder="الدولة التي ترغب بالسفر إليها"><label>تفاصيل طلبك</label><textarea id="requestDetails" rows="5" placeholder="اكتب تفاصيلك هنا، ولا ترسل كلمات مرور أو معلومات بنكية."></textarea>
-<p><label><input id="consent" type="checkbox" style="width:auto"> أوافق على إرسال هذه المعلومات إلى إدارة FORSA AI لمراجعة طلبي والتواصل معي.</label></p><p class="muted">رسوم الخدمة المقترحة 15 دولاراً مقابل المساعدة والتحضير فقط، وليست رسوم تأشيرة أو UNHCR ولا يوجد ضمان قبول. لا تدفع قبل تأكيد تفاصيل الخدمة كتابياً.</p><button class="primary" onclick="sendHelpRequest()">إرسال طلب المساعدة</button><p id="requestStatus" class="muted"></p></div>
-<div class="card"><h3>مصادر رسمية</h3><p><a href="https://www.iatatravelcentre.com/" target="_blank" rel="noopener">IATA Travel Centre</a></p><p><a href="https://www.unhcr.org/" target="_blank" rel="noopener">UNHCR</a></p><p><a href="https://europa.eu/youreurope/" target="_blank" rel="noopener">European Union</a></p></div></section>
-<section id="profile" class="page"><h2>ملفي الشخصي</h2><div class="card"><label>البريد الإلكتروني (حسابك)</label><input id="profileEmail" disabled><label>الاسم الكامل</label><input id="fullName"><label>المهنة</label><input id="profession"><label>سنوات الخبرة</label><input id="experience" type="number"><label>الجنسية</label><input id="profileNationality"><label>بلد الإقامة</label><input id="profileCountry"><label>رقم تواصل اختياري</label><input id="phone"><button class="primary" onclick="saveProfile()">حفظ الملف</button><p id="profileStatus" class="muted"></p></div></section>
-<section id="assistant" class="page"><h2>مساعد FORSA</h2><div class="card"><p class="muted">المساعد الذكي قيد التجهيز. حالياً يمكنك البحث عن الوظائف وإرسال طلب مساعدة من قسم السفر والتأشيرات.</p></div></section>
-<section id="settings" class="page"><h2>الإعدادات</h2><div class="card"><p id="signedUser" class="muted"></p><button onclick="resetPassword()">إرسال رابط تغيير كلمة المرور</button><p id="settingsStatus" class="muted"></p></div></section>
-<section id="admin" class="page"><h2>لوحة الإدارة</h2><div class="card"><p class="muted">لوحة الإدارة وقراءة ملفات المستخدمين وطلبات المساعدة تحتاج ضبط صلاحيات المدير في قاعدة البيانات. لا يمكن عرض كلمات المرور مطلقاً.</p><p id="adminStatus"></p></div></section>
-</main>
-<footer>FORSA AI © 2026<br>للتواصل: <a href="mailto:tarekay002@gmail.com">tarekay002@gmail.com</a><br><a href="https://www.facebook.com/share/1CBYs6633d/" target="_blank" rel="noopener">صفحتنا على Facebook</a></footer>
+<header>
+<div class="logo">FORSA AI ✦</div>
+<button onclick="showPage('settings')">⚙️</button>
+</header>
+
+<div id="authScreen">
+<main><div class="card">
+<h2>تسجيل الدخول / إنشاء حساب</h2>
+<p class="muted">سجّل بإيميلك لتخزين ملفك وطلبات المساعدة.</p>
+<label>البريد الإلكتروني</label>
+<input id="authEmail" type="email" autocomplete="email" placeholder="name@example.com">
+<label>كلمة المرور (8 أحرف على الأقل)</label>
+<input id="authPassword" type="password" autocomplete="new-password" minlength="8">
+<div class="row">
+<button class="primary" onclick="signUp()">إنشاء حساب</button>
+<button onclick="signIn()">تسجيل الدخول</button>
 </div>
+<button onclick="resetPassword()">نسيت كلمة المرور؟</button>
+<p id="authStatus" class="muted"></p>
+<p class="muted">لا تشارك كلمة مرورك مع أي شخص. لن تظهر كلمة المرور في لوحة الإدارة.</p>
+</div></main>
+</div>
+
+<div id="app" class="hidden">
+<nav>
+<button class="active" onclick="showPage('home',this)">الرئيسية</button>
+<button onclick="showPage('jobs',this)">الوظائف</button>
+<button onclick="showPage('saved',this)">المفضلة</button>
+<button onclick="showPage('travel',this)">السفر والتأشيرات</button>
+<button onclick="showPage('profile',this)">ملفي الشخصي</button>
+<button onclick="showPage('assistant',this)">المساعد</button>
+<button id="adminNav" class="hidden" onclick="showPage('admin',this)">الإدارة</button>
+<button onclick="signOut()">خروج</button>
+</nav>
+
+<main>
+<section id="home" class="page active">
+<div class="hero">
+<h1>فرصتك للعمل حول العالم تبدأ من هنا 🌍</h1>
+<p class="muted">ابحث عن وظائف تناسب خبرتك وطموحك.</p>
+<input id="homeQuery" placeholder="ما الوظيفة التي تبحث عنها؟">
+<button class="primary" onclick="homeSearch()">ابحث الآن</button>
+</div>
+<h2>أحدث الوظائف</h2>
+<div id="homeJobs" class="card muted">جاري التحميل...</div>
+<button onclick="showPage('jobs')">عرض كل الوظائف</button>
+</section>
+
+<section id="jobs" class="page">
+<h2>الوظائف</h2>
+<label>المهنة أو كلمة البحث</label>
+<input id="jobQuery" placeholder="مثلاً ميكانيكي">
+<label>الدولة</label>
+<input id="jobCountry" placeholder="مثلاً ألمانيا">
+<button class="primary" onclick="searchJobs()">بحث</button>
+<button onclick="loadJobs()">تحديث الوظائف</button>
+<p id="jobStatus" class="muted"></p>
+<div id="jobResults"></div>
+</section>
+
+<section id="saved" class="page">
+<h2>الوظائف المفضلة</h2>
+<div id="savedJobs"></div>
+</section>
+
+<section id="travel" class="page">
+<h2>السفر والتأشيرات وطلب المساعدة</h2>
+<div class="card">
+<p>يمكنك إرسال طلب للمساعدة في البحث عن تأشيرة عمل أو مسار إنساني أو معلومات حول ملف الحماية/UNHCR. الخدمة لا تضمن تأشيرة أو قبولاً، ولا تمثل UNHCR.</p>
+<label>نوع الخدمة المطلوبة</label>
+<select id="serviceType">
+<option>مساعدة بتأشيرة عمل</option>
+<option>بحث عن مسار تأشيرة إنسانية</option>
+<option>استفسار أو مساعدة بملف UNHCR</option>
+<option>بحث عن فرصة عمل مع تأشيرة</option>
+<option>خدمة أخرى</option>
+</select>
+<label>الدولة المطلوبة</label>
+<input id="destination" placeholder="الدولة التي ترغب بالوصول إليها">
+<label>تفاصيل الطلب</label>
+<textarea id="requestDetails" rows="4" placeholder="اكتب تفاصيل طلبك"></textarea>
+<label>معلومات أو مستندات إضافية (اختياري)</label>
+<textarea id="documents" rows="3" placeholder="معلومات إضافية"></textarea>
+<button class="primary" onclick="sendHelpRequest()">إرسال الطلب</button>
+<p id="requestStatus" class="muted"></p>
+</div>
+</section>
+
+<section id="profile" class="page">
+<h2>ملفي الشخصي</h2>
+<div class="card">
+<label>البريد الإلكتروني</label>
+<input id="profileEmail" disabled>
+<label>الاسم</label>
+<input id="fullName" placeholder="الاسم الكامل">
+<label>الجنسية</label>
+<input id="nationality" placeholder="الجنسية">
+<label>بلد الإقامة</label>
+<input id="residence" placeholder="بلد الإقامة">
+<label>المهنة</label>
+<input id="profession" placeholder="المهنة أو مجال العمل">
+<label>سنوات الخبرة</label>
+<input id="experience" type="number" min="0">
+<button class="primary" onclick="saveProfile()">حفظ الملف</button>
+<p id="profileStatus" class="muted"></p>
+</div>
+</section>
+
+<section id="assistant" class="page">
+<h2>مساعد FORSA AI</h2>
+<div class="card">
+<p>أهلاً بك! يمكنك استخدام الموقع للبحث عن وظائف وحفظ الفرص وإرسال طلبات المساعدة.</p>
+<p class="muted">المساعد الذكي الكامل قيد التطوير.</p>
+</div>
+</section>
+
+<section id="settings" class="page">
+<h2>الإعدادات</h2>
+<div class="card">
+<p>FORSA AI — فرص العمل والسفر حول العالم.</p>
+<p class="muted">لحماية حسابك، لا تشارك كلمة المرور مع أي شخص.</p>
+</div>
+</section>
+
+<section id="admin" class="page">
+<h2>لوحة الإدارة</h2>
+<div class="card">
+<button class="primary" onclick="loadAdmin()">تحديث بيانات المستخدمين والطلبات</button>
+<p id="adminStatus" class="muted"></p>
+<h3>المستخدمون</h3>
+<div id="usersTable"></div>
+<h3>طلبات المساعدة</h3>
+<div id="requestsTable"></div>
+</div>
+</section>
+</main>
+</div>
+
+<footer>
+FORSA AI © 2026
+<br>
+للتواصل: <a href="mailto:tarekay002@gmail.com">tarekay002@gmail.com</a>
+<br>
+<a href="https://www.facebook.com/share/1CBYs6633d/" target="_blank">صفحتنا على Facebook</a>
+<p>نساعدك على استكشاف الفرص، ولا نضمن التأشيرات أو الوظائف.</p>
+</footer>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const SUPABASE_URL="https://qdugtpgdipjsugvjkiyd.supabase.co";
 const SUPABASE_KEY="sb_publishable_OhiA5AvEFnMFq7a3-VVNzg_0KJDwls3";
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-let user=null,allJobs=[],favorites=JSON.parse(localStorage.getItem("forsa_favorites")||"[]");
-function status(id,msg){document.getElementById(id).textContent=msg}
-async function signUp(){let email=document.getElementById("authEmail").value.trim(),password=document.getElementById("authPassword").value;if(!email||password.length<8)return status("authStatus","أدخل إيميل صحيح وكلمة مرور 8 أحرف على الأقل.");let{data,error}=await db.auth.signUp({email,password});status("authStatus",error?error.message:"تم إنشاء الحساب. إذا طلب منك تأكيد البريد، افتح رسالة Supabase وأكّد حسابك ثم سجّل الدخول.");if(data.user&&data.session){user=data.user;await boot()}}
-async function signIn(){let{data,error}=await db.auth.signInWithPassword({email:document.getElementById("authEmail").value.trim(),password:document.getElementById("authPassword").value});if(error)return status("authStatus",error.message);user=data.user;await boot()}
-async function signOut(){await db.auth.signOut();user=null;document.getElementById("app").classList.add("hidden");document.getElementById("authScreen").classList.remove("hidden")}
-async function boot(){document.getElementById("authScreen").classList.add("hidden");document.getElementById("app").classList.remove("hidden");document.getElementById("profileEmail").value=user.email;document.getElementById("signedUser").textContent="مسجل الدخول: "+user.email;await loadProfile();await loadJobs();let{data}=await db.from("profiles").select("role").eq("id",user.id).maybeSingle();if(data&&data.role==="admin")document.getElementById("adminNav").classList.remove("hidden")}
-async function saveProfile(){let p={id:user.id,full_name:document.getElementById("fullName").value.trim(),contact_email:user.email,profession:document.getElementById("profession").value.trim(),age:document.getElementById("experience").value?Number(document.getElementById("experience").value):null,nationality:document.getElementById("profileNationality").value.trim(),residence_country:document.getElementById("profileCountry").value.trim(),phone:document.getElementById("phone").value.trim()};let{error}=await db.from("profiles").upsert(p);status("profileStatus",error?"تعذر حفظ الملف: "+error.message:"تم حفظ ملفك في قاعدة البيانات.")}
-async function loadProfile(){let{data,error}=await db.from("profiles").select("*").eq("id",user.id).maybeSingle();if(error){status("profileStatus","تعذر تحميل الملف: "+error.message);return}if(data){document.getElementById("fullName").value=data.full_name||"";document.getElementById("profession").value=data.profession||"";document.getElementById("experience").value=data.age||"";document.getElementById("profileNationality").value=data.nationality||"";document.getElementById("profileCountry").value=data.residence_country||"";document.getElementById("phone").value=data.phone||""}}
-async function sendHelpRequest(){if(!user)return status("requestStatus","سجّل الدخول أولاً.");if(!document.getElementById("consent").checked)return status("requestStatus","يرجى الموافقة على إرسال معلومات الطلب.");if(!document.getElementById("requestDetails").value.trim())return status("requestStatus","اكتب تفاصيل طلبك.");let payload={user_id:user.id,service_type:document.getElementById("serviceType").value,destination_country:document.getElementById("destination").value.trim(),details:"الجنسية: "+document.getElementById("nationality").value+" | بلد الإقامة: "+document.getElementById("residence").value+"\n"+document.getElementById("requestDetails").value.trim(),documents:"",status:"new",price_usd:15};let{error}=await db.from("help_requests").insert(payload);status("requestStatus",error?"تعذر إرسال الطلب: "+error.message:"وصل طلبك بنجاح. ستتم مراجعته والتواصل معك عبر بريد حسابك.")}
-async function resetPassword(){let{error}=await db.auth.resetPasswordForEmail(user.email);status("settingsStatus",error?error.message:"تم إرسال رابط تغيير كلمة المرور إلى بريدك إن كان إعداد البريد مفعّلاً.")}
-function showPage(id,btn){document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));document.getElementById(id).classList.add("active");document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));if(btn)btn.classList.add("active");if(id==="saved")renderSaved();window.scrollTo(0,0)}
-function esc(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-async function loadJobs(){status("jobStatus","جاري تحميل الوظائف...");try{let r=await fetch("https://www.arbeitnow.com/api/job-board-api");let j=await r.json();allJobs=(j.data||[]).map(x=>({id:x.slug||x.url,title:x.title,company:x.company_name,location:x.location,description:(x.description||"").replace(/&amp;/g,"&").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/<[^>]*>/g," ").slice(0,400),url:x.url,remote:x.remote}));renderJobs(allJobs);status("jobStatus","تم تحميل "+allJobs.length+" وظيفة من مصدر Arbeitnow (المصدر الحالي محدود وليس كل العالم).")}catch(e){status("jobStatus","تعذر تحميل الوظائف حالياً.")}}
-function jobHTML(j){return `<div class="job"><h3>${esc(j.title)}</h3><p class="muted">${esc(j.company)} · ${esc(j.location)}</p><p class="muted">${esc(j.description)}</p><p><a href="${esc(j.url)}" target="_blank" rel="noopener">مصدر الوظيفة والتقديم</a></p><button onclick="toggleFavorite('${encodeURIComponent(j.id)}')">${favorites.includes(j.id)?"★ محفوظة":"☆ حفظ بالمفضلة"}</button></div>`}
-function renderJobs(list){document.getElementById("jobResults").innerHTML=list.length?list.map(jobHTML).join(""):"لا توجد وظائف مطابقة.";document.getElementById("homeJobs").innerHTML=list.slice(0,4).map(jobHTML).join("")||"لا توجد وظائف حالياً."}
-function searchJobs(){let q=document.getElementById("jobQuery").value.toLowerCase().trim(),c=document.getElementById("jobCountry").value.toLowerCase().trim();renderJobs(allJobs.filter(j=>(!q||[j.title,j.company,j.location,j.description].join(" ").toLowerCase().includes(q))&&(!c||(j.location||"").toLowerCase().includes(c))))}
-function homeSearch(){document.getElementById("jobQuery").value=document.getElementById("homeQuery").value;showPage("jobs",document.querySelectorAll("nav button")[1]);searchJobs()}
-function toggleFavorite(encoded){let id=decodeURIComponent(encoded);favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];localStorage.setItem("forsa_favorites",JSON.stringify(favorites));renderJobs(allJobs);renderSaved()}
-function renderSaved(){let list=allJobs.filter(j=>favorites.includes(j.id));document.getElementById("savedJobs").innerHTML=list.map(jobHTML).join("")||"لم تحفظ أي وظيفة بعد."}
-db.auth.getSession().then(({data})=>{if(data.session){user=data.session.user;boot()}});
+let currentUser=null;
+let jobs=[];
+let saved=JSON.parse(localStorage.getItem("forsaSaved")||"[]");
+
+function msg(id,text){document.getElementById(id).textContent=text}
+function showPage(id,btn){
+document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+let page=document.getElementById(id);
+if(page)page.classList.add("active");
+document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+if(btn)btn.classList.add("active");
+if(id==="saved")renderSaved();
+if(id==="profile")loadProfile();
+if(id==="admin")loadAdmin();
+}
+
+async function signUp(){
+let email=authEmail.value.trim(),password=authPassword.value;
+if(!email||password.length<8){msg("authStatus","أدخل إيميل صحيح وكلمة مرور 8 أحرف على الأقل.");return}
+let {data,error}=await db.auth.signUp({email,password});
+if(error){msg("authStatus",error.message);return}
+if(data.user){msg("authStatus","تم إنشاء الحساب. إذا طلب الموقع تسجيل الدخول، استخدم إيميلك وكلمة المرور.");}
+}
+
+async function signIn(){
+let email=authEmail.value.trim(),password=authPassword.value;
+let {data,error}=await db.auth.signInWithPassword({email,password});
+if(error){msg("authStatus",error.message);return}
+currentUser=data.user;
+await enterApp();
+}
+
+async function resetPassword(){
+let email=authEmail.value.trim();
+if(!email){msg("authStatus","اكتب إيميلك أولاً.");return}
+let {error}=await db.auth.resetPasswordForEmail(email);
+msg("authStatus",error?"تعذر إرسال رابط الاستعادة: "+error.message:"إذا كان الحساب موجوداً، سيصلك رابط استعادة كلمة المرور.");
+}
+
+async function signOut(){
+await db.auth.signOut();
+currentUser=null;
+app.classList.add("hidden");
+authScreen.classList.remove("hidden");
+}
+
+async function enterApp(){
+authScreen.classList.add("hidden");
+app.classList.remove("hidden");
+let {data}=await db.from("profiles").select("role").eq("id",currentUser.id).maybeSingle();
+if(data&&data.role==="admin")adminNav.classList.remove("hidden");
+else adminNav.classList.add("hidden");
+await loadProfile();
+await loadJobs();
+}
+
+async function loadProfile(){
+if(!currentUser)return;
+profileEmail.value=currentUser.email||"";
+let {data,error}=await db.from("profiles").select("*").eq("id",currentUser.id).maybeSingle();
+if(error){msg("profileStatus",error.message);return}
+if(data){
+fullName.value=data.full_name||"";
+nationality.value=data.nationality||"";
+residence.value=data.residence_country||"";
+profession.value=data.profession||"";
+experience.value=data.experience_years||0;
+}
+}
+
+async function saveProfile(){
+if(!currentUser)return;
+let row={id:currentUser.id,email:currentUser.email,full_name:fullName.value,nationality:nationality.value,residence_country:residence.value,profession:profession.value,experience_years:Number(experience.value)||0};
+let {error}=await db.from("profiles").upsert(row);
+msg("profileStatus",error?"خطأ بالحفظ: "+error.message:"تم حفظ الملف الشخصي.");
+}
+
+async function sendHelpRequest(){
+if(!currentUser)return;
+let row={user_id:currentUser.id,service_type:serviceType.value,destination_country:destination.value,details:requestDetails.value,documents:documents.value,status:"new"};
+let {error}=await db.from("help_requests").insert(row);
+msg("requestStatus",error?"تعذر إرسال الطلب: "+error.message:"تم إرسال طلبك بنجاح.");
+}
+
+async function loadJobs(){
+msg("jobStatus","جاري تحميل الوظائف...");
+try{
+let r=await fetch("https://www.arbeitnow.com/api/job-board-api");
+let d=await r.json();
+jobs=d.data||[];
+renderJobs(jobs);
+homeJobs.innerHTML=jobs.slice(0,5).map(j=>`<div class="job"><b>${esc(j.title)}</b><br>${esc(j.company_name||"شركة")}<br><a href="${j.url}" target="_blank">تفاصيل الوظيفة</a></div>`).join("");
+msg("jobStatus","تم تحميل "+jobs.length+" وظيفة من المصدر.");
+}catch(e){msg("jobStatus","تعذر تحميل الوظائف. تحقق من اتصال الإنترنت.");}
+}
+
+function renderJobs(list){
+jobResults.innerHTML=list.slice(0,100).map(j=>`<div class="card job"><h3>${esc(j.title)}</h3><p>${esc(j.company_name||"شركة غير محددة")}</p><p>${esc(j.location||"موقع غير محدد")}</p><a href="${j.url}" target="_blank">عرض الوظيفة</a><br><button onclick='saveJob(${JSON.stringify(j).replace(/'/g,"&#39;")})'>حفظ بالمفضلة</button></div>`).join("")||"لا توجد وظائف مطابقة.";
+}
+
+function searchJobs(){
+let q=jobQuery.value.toLowerCase(),c=jobCountry.value.toLowerCase();
+let list=jobs.filter(j=>(j.title+" "+(j.description||"")).toLowerCase().includes(q)&&(!c||(j.location||"").toLowerCase().includes(c)));
+renderJobs(list);
+msg("jobStatus","نتائج البحث: "+list.length);
+}
+
+function homeSearch(){jobQuery.value=homeQuery.value;showPage("jobs");searchJobs()}
+function saveJob(j){
+if(!saved.some(x=>x.slug===j.slug))saved.push(j);
+localStorage.setItem("forsaSaved",JSON.stringify(saved));
+alert("تم حفظ الوظيفة بالمفضلة");
+}
+function renderSaved(){
+savedJobs.innerHTML=saved.map(j=>`<div class="card"><b>${esc(j.title)}</b><br><a href="${j.url}" target="_blank">تفاصيل</a><br><button onclick="removeSaved('${j.slug}')">حذف</button></div>`).join("")||"لا توجد وظائف محفوظة.";
+}
+function removeSaved(slug){
+saved=saved.filter(j=>j.slug!==slug);
+localStorage.setItem("forsaSaved",JSON.stringify(saved));
+renderSaved();
+}
+function esc(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+
+async function loadAdmin(){
+msg("adminStatus","جاري تحميل البيانات...");
+let {data:users,error:e1}=await db.from("profiles").select("id,email,full_name,nationality,residence_country,profession,experience_years,created_at").order("created_at",{ascending:false});
+if(e1){msg("adminStatus","خطأ بقراءة المستخدمين: "+e1.message);return}
+usersTable.innerHTML="<table><tr><th>الإيميل</th><th>الاسم</th><th>الجنسية</th><th>الإقامة</th><th>المهنة</th><th>الخبرة</th></tr>"+users.map(u=>`<tr><td>${esc(u.email)}</td><td>${esc(u.full_name)}</td><td>${esc(u.nationality)}</td><td>${esc(u.residence_country)}</td><td>${esc(u.profession)}</td><td>${esc(u.experience_years)}</td></tr>`).join("")+"</table>";
+let {data:requests,error:e2}=await db.from("help_requests").select("*").order("created_at",{ascending:false});
+if(e2){msg("adminStatus","خطأ بقراءة الطلبات: "+e2.message);return}
+requestsTable.innerHTML="<table><tr><th>الإيميل/المستخدم</th><th>نوع الطلب</th><th>الدولة</th><th>التفاصيل</th><th>المستندات</th><th>الحالة</th><th>تحديث</th></tr>"+requests.map(r=>`<tr><td>${esc(r.user_id)}</td><td>${esc(r.service_type)}</td><td>${esc(r.destination_country)}</td><td>${esc(r.details)}</td><td>${esc(r.documents)}</td><td>${esc(r.status)}</td><td><select id="status_${r.id}"><option>new</option><option>in_progress</option><option>completed</option><option>rejected</option></select><button onclick="updateRequest('${r.id}')">حفظ</button></td></tr>`).join("")+"</table>";
+msg("adminStatus","تم تحميل "+users.length+" مستخدم و"+requests.length+" طلب.");
+}
+
+async function updateRequest(id){
+let status=document.getElementById("status_"+id).value;
+let {error}=await db.from("help_requests").update({status}).eq("id",id);
+if(error)alert("خطأ: "+error.message);
+else{alert("تم تحديث الحالة");loadAdmin();}
+}
+
+db.auth.getSession().then(async({data})=>{
+if(data.session){currentUser=data.session.user;await enterApp();}
+});
 </script>
 </body>
 </html>
